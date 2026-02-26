@@ -71,6 +71,19 @@
             transition: background 0.2s;
         }
         .nav-cta:hover { background: var(--color-accent-light); }
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        .nav-link {
+            color: var(--color-text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        .nav-link:hover { color: var(--color-text); }
 
         /* Hero */
         .hero {
@@ -374,10 +387,113 @@
         }
         .pricing-btn.primary:hover { background: var(--color-accent-light); }
 
+        /* Vendors / Platforms */
+        .vendors {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 5rem 2rem 4rem;
+            border-top: 1px solid var(--color-border);
+        }
+        .vendors h2 {
+            text-align: center;
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        .vendors > p {
+            text-align: center;
+            color: var(--color-text-muted);
+            margin-bottom: 3rem;
+        }
+        .vendor-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.25rem;
+            margin-bottom: 2.5rem;
+        }
+        .vendor-card {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: 12px;
+            padding: 1.75rem;
+            transition: border-color 0.2s;
+        }
+        .vendor-card:hover { border-color: rgba(99, 102, 241, 0.4); }
+        .vendor-icon {
+            font-size: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+        .vendor-card h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+        }
+        .vendor-card p {
+            font-size: 0.85rem;
+            color: var(--color-text-muted);
+            line-height: 1.55;
+        }
+        .vendor-cta-wrap {
+            text-align: center;
+        }
+        .vendor-note {
+            font-size: 0.9rem;
+            color: var(--color-text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Concurrent explainer */
+        .concurrent-explainer {
+            max-width: 700px;
+            margin: 0 auto 3rem;
+        }
+        .concurrent-box {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: 12px;
+            padding: 1.75rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+        .concurrent-example {
+            text-align: center;
+            flex: 1;
+            min-width: 220px;
+        }
+        .ce-label {
+            font-size: 0.8rem;
+            color: var(--color-text-muted);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+        .ce-calc {
+            font-size: 1rem;
+            color: var(--color-text);
+        }
+        .ce-red { color: #ef4444; }
+        .ce-green { color: var(--color-green); }
+        .concurrent-vs {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--color-text-muted);
+            text-transform: uppercase;
+        }
+        .concurrent-sub {
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--color-text-muted);
+            margin-top: 1rem;
+        }
+
         /* CTA */
         .final-cta {
             text-align: center;
             padding: 5rem 2rem;
+            border-top: 1px solid var(--color-border);
         }
         .final-cta h2 {
             font-size: 2rem;
@@ -388,6 +504,21 @@
             color: var(--color-text-muted);
             font-size: 1.05rem;
             margin-bottom: 2rem;
+        }
+        .final-cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .hero-cta-outline {
+            background: transparent;
+            border: 1px solid var(--color-accent);
+            color: var(--color-accent-light);
+        }
+        .hero-cta-outline:hover {
+            background: rgba(99, 102, 241, 0.1);
+            transform: translateY(-1px);
         }
 
         /* Footer */
@@ -404,6 +535,11 @@
             .feature-grid { grid-template-columns: 1fr; }
             .flow { flex-direction: column; align-items: center; }
             .pricing-grid { grid-template-columns: 1fr; }
+            .vendor-grid { grid-template-columns: 1fr; }
+            .nav-link { display: none; }
+            .concurrent-box { flex-direction: column; gap: 0.75rem; }
+            .concurrent-vs { margin: 0.25rem 0; }
+            .final-cta-buttons { flex-direction: column; align-items: center; }
         }
     </style>
 </head>
@@ -414,14 +550,18 @@
             <div class="logo-icon">G</div>
             GuideLens
         </a>
-        <a href="mailto:hello@guidelens.io" class="nav-cta">Get Early Access</a>
+        <div class="nav-links">
+            <a href="#platforms" class="nav-link">For Platforms</a>
+            <a href="#pricing" class="nav-link">Pricing</a>
+            <a href="mailto:hello@guidelens.in" class="nav-cta">Get Early Access</a>
+        </div>
     </nav>
 
     <section class="hero">
         <div class="badge">Privacy-first co-browsing</div>
         <h1>See what your customers see.<br><span>Guide them in real-time.</span></h1>
         <p>GuideLens gives support agents a live view of the customer's browser — DOM mirroring, not screen sharing. Sensitive fields are masked before data leaves the device.</p>
-        <a href="mailto:hello@guidelens.io" class="hero-cta">Request a Demo &rarr;</a>
+        <a href="mailto:hello@guidelens.in" class="hero-cta">Request a Demo &rarr;</a>
     </section>
 
     <section class="how-section">
@@ -492,56 +632,109 @@
         </div>
     </section>
 
-    <section class="pricing">
-        <h2>Simple Pricing</h2>
-        <p>No per-agent licensing. No surprise costs at scale.</p>
+    <!-- FOR PLATFORMS / VENDORS -->
+    <section class="vendors" id="platforms">
+        <h2>For CX Platforms &amp; CCaaS Vendors</h2>
+        <p>Add co-browse to your platform without building from scratch. White-label ready.</p>
+        <div class="vendor-grid">
+            <div class="vendor-card">
+                <div class="vendor-icon">&#128268;</div>
+                <h3>Embed in Your Agent Desktop</h3>
+                <p>Lightweight Agent SDK integrates into your existing console via iframe or JavaScript API. Your branding, your UX.</p>
+            </div>
+            <div class="vendor-card">
+                <div class="vendor-icon">&#127970;</div>
+                <h3>Multi-Tenant from Day One</h3>
+                <p>Each of your customers gets isolated tenants with their own API keys, masking rules, and audit trails. No cross-tenant data leakage.</p>
+            </div>
+            <div class="vendor-card">
+                <div class="vendor-icon">&#128272;</div>
+                <h3>JWT SSO &amp; Custom Auth</h3>
+                <p>Agents authenticate via your existing identity provider. RS256 JWT validation built in. No separate login for co-browse.</p>
+            </div>
+            <div class="vendor-card">
+                <div class="vendor-icon">&#9881;</div>
+                <h3>Deploy Your Way</h3>
+                <p>Cloud hosted by us, self-hosted in your cloud (AWS, Azure, GCP), or on-premise for regulated industries. Your infrastructure, your rules.</p>
+            </div>
+        </div>
+        <div class="vendor-cta-wrap">
+            <p class="vendor-note">No public pricing for platform partners. Every integration is scoped to your scale, deployment model, and SLA requirements.</p>
+            <a href="mailto:partners@guidelens.in" class="hero-cta">Become a Partner &rarr;</a>
+        </div>
+    </section>
+
+    <!-- FOR DIRECT CUSTOMERS -->
+    <section class="pricing" id="pricing">
+        <h2>For Businesses</h2>
+        <p>Concurrent licensing. Only pay for agents actively co-browsing — not every named seat in your org.</p>
+        <div class="concurrent-explainer">
+            <div class="concurrent-box">
+                <div class="concurrent-example">
+                    <div class="ce-label">Traditional vendor (named agents)</div>
+                    <div class="ce-calc">100 agents &times; $50/agent = <strong class="ce-red">$5,000/mo</strong></div>
+                </div>
+                <div class="concurrent-vs">vs</div>
+                <div class="concurrent-example">
+                    <div class="ce-label">GuideLens (concurrent licenses)</div>
+                    <div class="ce-calc">Peak 15 concurrent &times; $30/seat = <strong class="ce-green">$450/mo</strong></div>
+                </div>
+            </div>
+            <p class="concurrent-sub">Most teams use co-browse on 10-20% of calls. Why pay for 100% of agents?</p>
+        </div>
         <div class="pricing-grid">
             <div class="pricing-card">
                 <h3>Starter</h3>
-                <div class="price">$99<span>/mo</span></div>
-                <div class="price-note">Up to 200 sessions/month</div>
+                <div class="price">$30<span>/seat/mo</span></div>
+                <div class="price-note">5 concurrent seats minimum</div>
                 <ul>
-                    <li>5 agent seats</li>
-                    <li>DOM mirroring + masking</li>
+                    <li>$30 per concurrent agent seat</li>
+                    <li>Unlimited named agents</li>
+                    <li>DOM mirroring + PII masking</li>
                     <li>Consent management</li>
+                    <li>Session audit log</li>
                     <li>Email support</li>
                 </ul>
-                <a href="mailto:hello@guidelens.io" class="pricing-btn">Get Started</a>
+                <a href="mailto:hello@guidelens.in" class="pricing-btn">Get Started</a>
             </div>
             <div class="pricing-card featured">
-                <h3>Platform</h3>
-                <div class="price">$499<span>/mo</span></div>
-                <div class="price-note">Up to 2,000 sessions/month</div>
+                <h3>Business</h3>
+                <div class="price">$30<span>/seat/mo</span></div>
+                <div class="price-note">20 concurrent seats minimum</div>
                 <ul>
-                    <li>Unlimited agents</li>
-                    <li>Multi-tenant support</li>
-                    <li>JWT SSO integration</li>
+                    <li>Everything in Starter</li>
                     <li>Custom masking rules</li>
-                    <li>Audit log export</li>
-                    <li>Priority support</li>
+                    <li>SSO integration</li>
+                    <li>Audit log CSV export</li>
+                    <li>Agent pointer &amp; annotations</li>
+                    <li>Priority support + SLA</li>
                 </ul>
-                <a href="mailto:hello@guidelens.io" class="pricing-btn primary">Get Started</a>
+                <a href="mailto:hello@guidelens.in" class="pricing-btn primary">Get Started</a>
             </div>
             <div class="pricing-card">
                 <h3>Enterprise</h3>
                 <div class="price">Custom</div>
-                <div class="price-note">Unlimited sessions</div>
+                <div class="price-note">Volume discounts available</div>
                 <ul>
-                    <li>Self-hosted or private cloud</li>
-                    <li>White-label SDK</li>
-                    <li>Dedicated support</li>
-                    <li>Custom SLA</li>
+                    <li>Everything in Business</li>
+                    <li>Self-hosted / private cloud</li>
+                    <li>Dedicated infrastructure</li>
+                    <li>Custom SLA &amp; uptime guarantee</li>
                     <li>On-premise deployment</li>
+                    <li>Dedicated account manager</li>
                 </ul>
-                <a href="mailto:hello@guidelens.io" class="pricing-btn">Contact Us</a>
+                <a href="mailto:hello@guidelens.in" class="pricing-btn">Contact Sales</a>
             </div>
         </div>
     </section>
 
     <section class="final-cta">
-        <h2>Replace your co-browse vendor.<br>Own the capability.</h2>
-        <p>Stop paying per-agent. Start controlling your cost structure.</p>
-        <a href="mailto:hello@guidelens.io" class="hero-cta">Request a Demo &rarr;</a>
+        <h2>Stop paying for every named agent.<br>Switch to concurrent licensing.</h2>
+        <p>Same co-browse capability. A fraction of the cost.</p>
+        <div class="final-cta-buttons">
+            <a href="mailto:hello@guidelens.in" class="hero-cta">Start Free Trial &rarr;</a>
+            <a href="mailto:partners@guidelens.in" class="hero-cta hero-cta-outline">Partner With Us &rarr;</a>
+        </div>
     </section>
 
     <footer>
