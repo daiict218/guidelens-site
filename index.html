@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GuideLens — Real-Time Visual Guidance for Customer Support</title>
+    <meta name="description" content="GuideLens enables support agents to see what customers see in real-time. DOM mirroring, not screen sharing. Privacy-first with client-side PII masking.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --color-bg: #0a0a0b;
+            --color-surface: #141416;
+            --color-border: #23232a;
+            --color-text: #e4e4e7;
+            --color-text-muted: #8b8b95;
+            --color-accent: #6366f1;
+            --color-accent-light: #818cf8;
+            --color-green: #22c55e;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Nav */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.25rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--color-text);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--color-accent);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
+        .nav-cta {
+            padding: 0.6rem 1.25rem;
+            background: var(--color-accent);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .nav-cta:hover { background: var(--color-accent-light); }
+
+        /* Hero */
+        .hero {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 6rem 2rem 4rem;
+            text-align: center;
+        }
+        .badge {
+            display: inline-block;
+            padding: 0.35rem 0.9rem;
+            background: rgba(99, 102, 241, 0.1);
+            border: 1px solid rgba(99, 102, 241, 0.25);
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--color-accent-light);
+            margin-bottom: 1.5rem;
+        }
+        .hero h1 {
+            font-size: clamp(2.25rem, 5vw, 3.5rem);
+            font-weight: 700;
+            line-height: 1.15;
+            margin-bottom: 1.25rem;
+            letter-spacing: -0.02em;
+        }
+        .hero h1 span { color: var(--color-accent-light); }
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--color-text-muted);
+            max-width: 600px;
+            margin: 0 auto 2.5rem;
+        }
+        .hero-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.85rem 2rem;
+            background: var(--color-accent);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.15s;
+        }
+        .hero-cta:hover { background: var(--color-accent-light); transform: translateY(-1px); }
+
+        /* How it works */
+        .how-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+        .how-section h2 {
+            text-align: center;
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        .how-section > p {
+            text-align: center;
+            color: var(--color-text-muted);
+            margin-bottom: 3rem;
+        }
+        .flow {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .flow-step {
+            flex: 1;
+            min-width: 200px;
+            max-width: 260px;
+            text-align: center;
+            padding: 1.5rem;
+        }
+        .flow-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(99, 102, 241, 0.12);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            border-radius: 50%;
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: var(--color-accent-light);
+            margin-bottom: 1rem;
+        }
+        .flow-step h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        .flow-step p {
+            font-size: 0.85rem;
+            color: var(--color-text-muted);
+            line-height: 1.5;
+        }
+
+        /* Features */
+        .features {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+        .features h2 {
+            text-align: center;
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        .features > p {
+            text-align: center;
+            color: var(--color-text-muted);
+            margin-bottom: 3rem;
+        }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.25rem;
+        }
+        .feature-card {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: 12px;
+            padding: 1.75rem;
+            transition: border-color 0.2s;
+        }
+        .feature-card:hover { border-color: rgba(99, 102, 241, 0.4); }
+        .feature-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+        .fi-blue { background: rgba(99, 102, 241, 0.12); }
+        .fi-green { background: rgba(34, 197, 94, 0.12); }
+        .fi-amber { background: rgba(245, 158, 11, 0.12); }
+        .fi-red { background: rgba(239, 68, 68, 0.12); }
+        .fi-purple { background: rgba(168, 85, 247, 0.12); }
+        .fi-cyan { background: rgba(6, 182, 212, 0.12); }
+        .feature-card h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+        }
+        .feature-card p {
+            font-size: 0.875rem;
+            color: var(--color-text-muted);
+            line-height: 1.55;
+        }
+
+        /* Architecture */
+        .arch-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+        .arch-section h2 {
+            text-align: center;
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        .arch-section > p {
+            text-align: center;
+            color: var(--color-text-muted);
+            margin-bottom: 2.5rem;
+        }
+        .arch-box {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: 12px;
+            padding: 2rem;
+            font-family: 'SF Mono', 'Fira Code', monospace;
+            font-size: 0.85rem;
+            line-height: 1.8;
+            color: var(--color-text-muted);
+            overflow-x: auto;
+            text-align: center;
+        }
+        .arch-box span { color: var(--color-accent-light); }
+        .arch-box .green { color: var(--color-green); }
+
+        /* Pricing */
+        .pricing {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+        .pricing h2 {
+            text-align: center;
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        .pricing > p {
+            text-align: center;
+            color: var(--color-text-muted);
+            margin-bottom: 3rem;
+        }
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .pricing-card {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: 12px;
+            padding: 2rem;
+        }
+        .pricing-card.featured {
+            border-color: var(--color-accent);
+            position: relative;
+        }
+        .pricing-card.featured::before {
+            content: 'Most Popular';
+            position: absolute;
+            top: -0.7rem;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--color-accent);
+            color: #fff;
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 0.2rem 0.75rem;
+            border-radius: 50px;
+        }
+        .pricing-card h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        .pricing-card .price {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+        .pricing-card .price span {
+            font-size: 0.9rem;
+            font-weight: 400;
+            color: var(--color-text-muted);
+        }
+        .pricing-card .price-note {
+            font-size: 0.8rem;
+            color: var(--color-text-muted);
+            margin-bottom: 1.5rem;
+        }
+        .pricing-card ul {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+        .pricing-card li {
+            font-size: 0.875rem;
+            color: var(--color-text-muted);
+            padding: 0.35rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .pricing-card li::before {
+            content: '\2713';
+            color: var(--color-green);
+            font-weight: 700;
+            font-size: 0.8rem;
+        }
+        .pricing-btn {
+            display: block;
+            width: 100%;
+            padding: 0.7rem;
+            border-radius: 8px;
+            border: 1px solid var(--color-border);
+            background: transparent;
+            color: var(--color-text);
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+        .pricing-btn:hover { background: rgba(255,255,255,0.04); }
+        .pricing-btn.primary {
+            background: var(--color-accent);
+            border-color: var(--color-accent);
+            color: #fff;
+        }
+        .pricing-btn.primary:hover { background: var(--color-accent-light); }
+
+        /* CTA */
+        .final-cta {
+            text-align: center;
+            padding: 5rem 2rem;
+        }
+        .final-cta h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        .final-cta p {
+            color: var(--color-text-muted);
+            font-size: 1.05rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--color-text-muted);
+            font-size: 0.8rem;
+            border-top: 1px solid var(--color-border);
+        }
+
+        @media (max-width: 640px) {
+            .hero { padding: 4rem 1.25rem 3rem; }
+            .feature-grid { grid-template-columns: 1fr; }
+            .flow { flex-direction: column; align-items: center; }
+            .pricing-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="/" class="logo">
+            <div class="logo-icon">G</div>
+            GuideLens
+        </a>
+        <a href="mailto:hello@guidelens.io" class="nav-cta">Get Early Access</a>
+    </nav>
+
+    <section class="hero">
+        <div class="badge">Privacy-first co-browsing</div>
+        <h1>See what your customers see.<br><span>Guide them in real-time.</span></h1>
+        <p>GuideLens gives support agents a live view of the customer's browser — DOM mirroring, not screen sharing. Sensitive fields are masked before data leaves the device.</p>
+        <a href="mailto:hello@guidelens.io" class="hero-cta">Request a Demo &rarr;</a>
+    </section>
+
+    <section class="how-section">
+        <h2>How It Works</h2>
+        <p>Three steps. No downloads. No plugins.</p>
+        <div class="flow">
+            <div class="flow-step">
+                <div class="flow-num">1</div>
+                <h3>Embed the SDK</h3>
+                <p>One script tag on your site. Under 50KB. Auto-detects sensitive fields and applies masking rules.</p>
+            </div>
+            <div class="flow-step">
+                <div class="flow-num">2</div>
+                <h3>Customer Consents</h3>
+                <p>Customer sees a clear consent prompt. They control what's shared and can pause or stop at any time.</p>
+            </div>
+            <div class="flow-step">
+                <div class="flow-num">3</div>
+                <h3>Agent Guides</h3>
+                <p>Agent sees the live page in their console. Points, highlights, and guides the customer to resolution.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="features">
+        <h2>Built for Trust and Speed</h2>
+        <p>Everything you need for real-time visual support, nothing you don't.</p>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="feature-icon fi-blue">&#128065;</div>
+                <h3>DOM Mirroring</h3>
+                <p>Reconstructs the page structure in the agent's browser. Not a video stream — a live, interactive mirror of the actual DOM.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon fi-green">&#128274;</div>
+                <h3>Client-Side Masking</h3>
+                <p>Passwords, card numbers, OTPs, and PII are masked before they leave the customer's browser. Configurable per-field and per-region.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon fi-amber">&#9889;</div>
+                <h3>Sub-100ms Latency</h3>
+                <p>WebSocket relay with HTTP fallback. Batched events, intelligent sampling, and automatic reconnection.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon fi-red">&#128737;</div>
+                <h3>Consent-First UX</h3>
+                <p>Customers explicitly opt in, see what's shared, and can pause or stop instantly. Agents never get more power than needed.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon fi-purple">&#127970;</div>
+                <h3>Multi-Tenant</h3>
+                <p>Built for platforms. Tenant isolation at every layer — database, channels, API keys, masking rules. White-label ready.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon fi-cyan">&#128200;</div>
+                <h3>Audit Trail</h3>
+                <p>Every session event logged. Consent changes, agent actions, connection events. Exportable for compliance.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="arch-section">
+        <h2>Architecture</h2>
+        <p>Lightweight. Secure. No browser extensions required.</p>
+        <div class="arch-box">
+            <span>Customer Browser</span> &rarr; GuideLens SDK (capture + mask) &rarr; <span>Real-Time Relay</span> &rarr; <span>Agent Console</span><br><br>
+            <span class="green">Sensitive fields masked client-side</span> &mdash; raw PII never leaves the customer's device
+        </div>
+    </section>
+
+    <section class="pricing">
+        <h2>Simple Pricing</h2>
+        <p>No per-agent licensing. No surprise costs at scale.</p>
+        <div class="pricing-grid">
+            <div class="pricing-card">
+                <h3>Starter</h3>
+                <div class="price">$99<span>/mo</span></div>
+                <div class="price-note">Up to 200 sessions/month</div>
+                <ul>
+                    <li>5 agent seats</li>
+                    <li>DOM mirroring + masking</li>
+                    <li>Consent management</li>
+                    <li>Email support</li>
+                </ul>
+                <a href="mailto:hello@guidelens.io" class="pricing-btn">Get Started</a>
+            </div>
+            <div class="pricing-card featured">
+                <h3>Platform</h3>
+                <div class="price">$499<span>/mo</span></div>
+                <div class="price-note">Up to 2,000 sessions/month</div>
+                <ul>
+                    <li>Unlimited agents</li>
+                    <li>Multi-tenant support</li>
+                    <li>JWT SSO integration</li>
+                    <li>Custom masking rules</li>
+                    <li>Audit log export</li>
+                    <li>Priority support</li>
+                </ul>
+                <a href="mailto:hello@guidelens.io" class="pricing-btn primary">Get Started</a>
+            </div>
+            <div class="pricing-card">
+                <h3>Enterprise</h3>
+                <div class="price">Custom</div>
+                <div class="price-note">Unlimited sessions</div>
+                <ul>
+                    <li>Self-hosted or private cloud</li>
+                    <li>White-label SDK</li>
+                    <li>Dedicated support</li>
+                    <li>Custom SLA</li>
+                    <li>On-premise deployment</li>
+                </ul>
+                <a href="mailto:hello@guidelens.io" class="pricing-btn">Contact Us</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="final-cta">
+        <h2>Replace your co-browse vendor.<br>Own the capability.</h2>
+        <p>Stop paying per-agent. Start controlling your cost structure.</p>
+        <a href="mailto:hello@guidelens.io" class="hero-cta">Request a Demo &rarr;</a>
+    </section>
+
+    <footer>
+        &copy; 2026 GuideLens. All rights reserved.
+    </footer>
+
+</body>
+</html>
